@@ -27,3 +27,15 @@ body.vi span[data-l=vi],body.en span[data-l=en]{display:inline}
 footer{text-align:center;color:var(--mut);font-size:13px;margin-top:34px}
 footer a{color:var(--mut)}
 body.vi [data-l=en],body.en [data-l=vi]{display:none!important}
+
+/* gọn trong một màn hình */
+header{padding:22px 0 8px}.logo{width:64px;height:64px;border-radius:15px;margin-bottom:10px}
+h1{font-size:26px}.tag{font-size:14px;margin-top:4px}nav{margin-top:12px}nav a,.lang button{padding:8px 14px;font-size:13px}.lang{margin:10px 0 0}
+section{margin-top:14px}.wrap{padding-bottom:20px}
+.card{padding:13px 16px;margin-bottom:8px;border-radius:16px;font-size:15px;line-height:1.5}.card p{margin:4px 0 0}
+details.card{padding:0}details summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:700;position:relative;padding-right:36px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:16px;top:10px;color:var(--gold);font-size:20px;font-weight:600}
+details[open] summary::after{content:"\2212"}details>div{padding:0 16px 13px}
+footer{margin-top:14px;font-size:12px}
+h2{margin-bottom:6px}

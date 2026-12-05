@@ -39,3 +39,15 @@ details summary::after{content:"+";position:absolute;right:16px;top:10px;color:v
 details[open] summary::after{content:"\2212"}details>div{padding:0 16px 13px}
 footer{margin-top:14px;font-size:12px}
 h2{margin-bottom:6px}
+
+@media (min-width:820px){
+ .wrap{max-width:1000px}
+ header{display:flex;align-items:center;gap:16px;text-align:left;padding:14px 0 6px;flex-wrap:wrap}
+ .logo{margin:0;width:56px;height:56px}
+ header h1{font-size:24px}header .tag{margin:0}
+ header nav,header .lang{margin:0}header nav{margin-left:auto}
+ header>.tag{display:none!important}
+ main{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}
+ main section{margin-top:10px}.wide{grid-column:1/-1}
+}
+@media (max-height:700px){.card{padding:10px 14px;font-size:14px;margin-bottom:6px}details summary{padding:10px 14px}section{margin-top:8px}}

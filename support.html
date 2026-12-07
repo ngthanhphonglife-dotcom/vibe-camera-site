@@ -1,24 +1,223 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vibe Camera – Hỗ trợ / Support</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=6"></head>
-<body class="vi"><div class="wrap">
-<header><img class="logo" src="icon.png" alt="Vibe Camera"><h1>Vibe Camera</h1>
-<p class="tag" data-l="vi">Máy ảnh phim và chỉnh ảnh trên iPhone</p><p class="tag" data-l="en">Film camera and photo editor for iPhone</p>
-<nav><a href="support.html" class="on">Hỗ trợ · Support</a><a href="privacy.html" >Riêng tư · Privacy</a></nav>
-<div class="lang"><button id="bvi" class="on">Tiếng Việt</button><button id="ben">English</button></div></header><main>
-<section><h2 data-l="vi">Liên hệ</h2><h2 data-l="en">Contact</h2>
-<div class="card gold"><b data-l="vi">Cần giúp gì, cứ nhắn cho chúng tôi</b><b data-l="en">Need a hand? Write to us</b>
-<p data-l="vi">Trả lời trong 1–3 ngày làm việc. Nếu gặp lỗi, kèm tên iPhone và bản iOS nhé.</p>
-<p data-l="en">We reply in 1–3 business days. If something broke, include your iPhone and iOS version.</p>
-<a class="mail" href="mailto:ngthanhphong.life@gmail.com?subject=Vibe%20Camera%20support">ngthanhphong.life@gmail.com</a></div></section>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hỗ trợ Vibe Camera</title>
+<meta name="description" content="Hỗ trợ cho ứng dụng Vibe Camera: liên hệ và câu hỏi thường gặp.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{
+  --silver:#ECECEE; --graphite:#1D1D20; --soft:#5E5E66; --hair:#CFCFD4;
+  --gold:#B5862A; --gold-lt:#E9CB7E; --white:#FFFFFF;
+  --plate-a:#F7F7F8; --plate-b:#D4D4D9; --plate-edge:#B9B9C0;
+  --step:clamp(15px, 0.55vw + 11px, 18px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; min-height:100dvh;
+  background:var(--silver); color:var(--graphite);
+  font:400 var(--step)/1.6 "Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column;
+}
+a{color:inherit}
+.shell{width:100%; max-width:1180px; margin:0 auto; padding:0 clamp(20px,4vw,48px); flex:1; display:flex; flex-direction:column}
 
-<section><h2 data-l="vi">Câu hỏi thường gặp</h2><h2 data-l="en">FAQ</h2>
-<details class="card"><summary><span data-l="vi">Mua một lần có dùng máy khác được không?</span><span data-l="en">Can I use my purchase on other devices?</span></summary><div><span data-l="vi">Được, cùng Apple ID: mở Vibe PLUS rồi bấm <b style="display:inline">Khôi phục</b>.</span><span data-l="en">Yes, with the same Apple ID: open Vibe PLUS and tap <b style="display:inline">Restore</b>.</span></div></details><details class="card"><summary><span data-l="vi">Ảnh của tôi có bị tải lên đâu không?</span><span data-l="en">Are my photos uploaded anywhere?</span></summary><div><span data-l="vi">Không. Mọi thứ chạy ngay trên iPhone. Xem <a href="privacy.html">Chính sách riêng tư</a>.</span><span data-l="en">No. Everything runs on your iPhone. See the <a href="privacy.html">Privacy Policy</a>.</span></div></details><details class="card"><summary><span data-l="vi">Làm đẹp không nhận ra mặt hoặc người?</span><span data-l="en">Retouch can't find a face or body?</span></summary><div><span data-l="vi">Dùng ảnh thấy rõ mặt, hoặc thấy người từ vai đến chân (chỉnh dáng, đổi nền).</span><span data-l="en">Use a photo with a clear face, or the person visible from shoulders to feet (body and background).</span></div></details><details class="card"><summary><span data-l="vi">Tôi muốn hoàn tiền</span><span data-l="en">I need a refund</span></summary><div><span data-l="vi">Apple xử lý tại <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, hoặc email cho chúng tôi.</span><span data-l="en">Apple handles refunds at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, or email us.</span></div></details></section>
-</main><footer>© 2026 Nguyễn Thanh Phong · <a href="mailto:ngthanhphong.life@gmail.com">ngthanhphong.life@gmail.com</a></footer></div>
+/* Thanh trên */
+.top{display:flex; align-items:center; gap:16px; padding:22px 0 0}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none; margin-right:auto}
+.brand img{width:40px; height:40px; border-radius:10px; box-shadow:0 2px 8px rgba(29,29,32,.18)}
+.brand span{font-weight:700; font-size:1.05rem; letter-spacing:-.01em}
+.links{display:flex; gap:4px}
+.links a{text-decoration:none; font-weight:500; font-size:.92rem; color:var(--soft); padding:8px 12px; border-radius:8px}
+.links a:hover{color:var(--graphite)}
+.links a[aria-current]{color:var(--graphite); font-weight:600; box-shadow:inset 0 -2px 0 var(--gold); border-radius:0}
+.lang{display:inline-flex; border:1px solid var(--hair); border-radius:999px; padding:3px; background:var(--white)}
+.lang button{font-family:inherit; font-weight:600; font-size:.8rem; line-height:1; border:0; background:none; color:var(--soft); padding:7px 11px; border-radius:999px; cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--graphite); color:var(--white)}
+
+/* Nội dung */
+main{flex:1; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(32px,6vw,88px); align-items:center; padding:clamp(28px,6vh,72px) 0}
+h1{font-weight:800; font-size:clamp(2.1rem, 3.4vw + .6rem, 3.6rem); line-height:1.04; letter-spacing:-.035em; margin:0 0 18px; max-width:12ch}
+.lead{color:var(--soft); margin:0 0 32px; max-width:34ch}
+
+/* Tấm mặt máy ảnh: điểm nhấn duy nhất của trang */
+.plate{
+  position:relative; border-radius:22px; padding:22px 22px 24px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.0) 0 2px, rgba(255,255,255,.35) 2px 3px),
+    linear-gradient(180deg, var(--plate-a), var(--plate-b));
+  border:1px solid var(--plate-edge);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.08), 0 18px 40px -18px rgba(29,29,32,.35);
+  display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto; column-gap:18px; row-gap:16px; align-items:center;
+}
+.finder{width:58px; height:38px; border-radius:7px; background:linear-gradient(160deg,#3a3d48,#121318 70%); box-shadow:inset 0 0 0 3px #26272c, inset 0 0 0 4px #4b4c52; position:relative}
+.finder::after{content:""; position:absolute; left:10px; top:8px; width:12px; height:7px; border-radius:3px; background:rgba(255,255,255,.35)}
+.plate-text{min-width:0}
+.plate-text strong{display:block; font-weight:700; font-size:1.02rem; line-height:1.3}
+.plate-text .sub{display:block; color:var(--soft); font-size:.86rem; margin-top:2px}
+.shutter{
+  grid-row:1 / span 2; grid-column:3;
+  width:96px; height:96px; border-radius:50%; display:grid; place-items:center; text-decoration:none;
+  background:radial-gradient(circle at 35% 30%, #F8E3A6, var(--gold-lt) 32%, var(--gold) 78%, #8E6719);
+  box-shadow: 0 0 0 6px #E2E2E6, 0 0 0 7px var(--plate-edge), 0 10px 18px -6px rgba(110,80,20,.55), inset 0 -4px 8px rgba(0,0,0,.18);
+  color:#2A1F07; font-weight:700; font-size:.82rem; text-align:center; line-height:1.15; padding:10px;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.shutter:hover{transform:translateY(1px)}
+.shutter:active{transform:translateY(3px); box-shadow:0 0 0 6px #E2E2E6, 0 0 0 7px var(--plate-edge), 0 4px 8px -4px rgba(110,80,20,.55), inset 0 4px 8px rgba(0,0,0,.2)}
+.mail{grid-column:1 / span 2; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; padding-top:14px; border-top:1px solid rgba(0,0,0,.08)}
+.mail a{font-weight:600; text-decoration:none; overflow-wrap:anywhere}
+.mail a:hover{text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px}
+.copy{font-family:inherit; font-weight:600; font-size:.78rem; line-height:1; border:1px solid var(--plate-edge); background:var(--white); color:var(--graphite); padding:7px 10px; border-radius:8px; cursor:pointer}
+
+/* Câu hỏi thường gặp */
+.faq h2{font-weight:700; font-size:1.25rem; letter-spacing:-.01em; margin:0 0 8px}
+.faq details{border-bottom:1px solid var(--hair)}
+.faq details:first-of-type{border-top:1px solid var(--hair)}
+.faq summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:15px 2px; font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:""; flex:none; width:10px; height:10px; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold); transform:rotate(45deg) translate(-3px,-3px); transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq .ans{color:var(--soft); padding:0 2px 16px; max-width:58ch}
+.faq .ans a{color:var(--graphite); text-decoration-color:var(--gold); text-underline-offset:3px}
+
+footer{display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:space-between; color:var(--soft); font-size:.8rem; padding:0 0 22px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--graphite)}
+
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px}
+
+[data-l]{display:none}
+html[lang=vi] [data-l=vi], html[lang=en] [data-l=en]{display:revert}
+html[lang=vi] [data-l=en], html[lang=en] [data-l=vi]{display:none!important}
+
+/* Điện thoại */
+@media (max-width:860px){
+  main{grid-template-columns:1fr; align-items:start; gap:36px; padding:28px 0 32px}
+  h1{max-width:none}
+  .lead{margin-bottom:24px}
+}
+@media (max-width:480px){
+  .top{flex-wrap:wrap; row-gap:10px}
+  .links{order:3; width:100%; margin-left:-12px}
+  .plate{grid-template-columns:1fr auto; padding:18px}
+  .finder{display:none}
+  .shutter{grid-column:2; width:84px; height:84px; font-size:.76rem}
+  .mail{grid-column:1 / span 2}
+}
+@media (prefers-color-scheme:dark){
+  :root{--silver:#151517; --graphite:#F1F1F3; --soft:#A2A2AA; --hair:#2E2E33; --white:#1F1F23;
+        --plate-a:#3A3A40; --plate-b:#232327; --plate-edge:#4A4A52}
+  .plate{background:repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 2px, rgba(255,255,255,.035) 2px 3px), linear-gradient(180deg,var(--plate-a),var(--plate-b)); box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 18px 40px -18px rgba(0,0,0,.8)}
+  .shutter{box-shadow:0 0 0 6px #2C2C31, 0 0 0 7px var(--plate-edge), 0 10px 18px -6px rgba(0,0,0,.7), inset 0 -4px 8px rgba(0,0,0,.2)}
+  .brand img{box-shadow:none}
+  .mail{border-top-color:rgba(255,255,255,.08)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="index.html"><img src="icon.png" alt=""><span>Vibe Camera</span></a>
+    <nav class="links" aria-label="Trang">
+      <a href="support.html" aria-current="page"><span data-l="vi">Hỗ trợ</span><span data-l="en">Support</span></a>
+      <a href="privacy.html"><span data-l="vi">Quyền riêng tư</span><span data-l="en">Privacy</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" id="bvi" aria-pressed="true">VI</button>
+      <button type="button" id="ben" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h1><span data-l="vi">Cần giúp với Vibe&nbsp;Camera?</span><span data-l="en">Need help with Vibe&nbsp;Camera?</span></h1>
+      <p class="lead">
+        <span data-l="vi">Gửi email cho chúng tôi, mô tả bạn gặp gì. Nếu app bị lỗi, ghi thêm đời iPhone và phiên bản iOS để chúng tôi xử lý nhanh hơn.</span>
+        <span data-l="en">Email us and tell us what happened. If something broke, add your iPhone model and iOS version so we can fix it faster.</span>
+      </p>
+
+      <div class="plate">
+        <div class="finder" aria-hidden="true"></div>
+        <div class="plate-text">
+          <strong><span data-l="vi">Trả lời trong 1–3 ngày làm việc</span><span data-l="en">Replies within 1–3 business days</span></strong>
+          <span class="sub"><span data-l="vi">Tiếng Việt hoặc tiếng Anh đều được</span><span data-l="en">In Vietnamese or English</span></span>
+        </div>
+        <a class="shutter" href="mailto:ngthanhphong.life@gmail.com?subject=H%E1%BB%97%20tr%E1%BB%A3%20Vibe%20Camera">
+          <span><span data-l="vi">Gửi<br>email</span><span data-l="en">Send<br>email</span></span>
+        </a>
+        <div class="mail">
+          <a href="mailto:ngthanhphong.life@gmail.com">ngthanhphong.life@gmail.com</a>
+          <button type="button" class="copy" id="copy"><span data-l="vi">Sao chép</span><span data-l="en">Copy</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2><span data-l="vi">Câu hỏi thường gặp</span><span data-l="en">Common questions</span></h2>
+
+      <details>
+        <summary><span data-l="vi">Đã mua Vibe PLUS, dùng trên iPhone khác được không?</span><span data-l="en">Can I use Vibe PLUS on another iPhone?</span></summary>
+        <div class="ans"><span data-l="vi">Được, miễn là cùng Apple ID. Vào Cài đặt trong app, mở Vibe PLUS rồi bấm Khôi phục giao dịch.</span><span data-l="en">Yes, with the same Apple ID. In the app, go to Settings, open Vibe PLUS and tap Restore Purchases.</span></div>
+      </details>
+
+      <details>
+        <summary><span data-l="vi">Ảnh của tôi có bị tải lên mạng không?</span><span data-l="en">Are my photos uploaded anywhere?</span></summary>
+        <div class="ans"><span data-l="vi">Không. Mọi xử lý diễn ra ngay trên iPhone, app không có tài khoản và không thu thập dữ liệu. Xem thêm ở <a href="privacy.html">Quyền riêng tư</a>.</span><span data-l="en">No. Everything is processed on your iPhone; there are no accounts and no data collection. See <a href="privacy.html">Privacy</a>.</span></div>
+      </details>
+
+      <details>
+        <summary><span data-l="vi">App không mở được camera hoặc không lưu được ảnh</span><span data-l="en">The camera won't open or photos won't save</span></summary>
+        <div class="ans"><span data-l="vi">Mở Cài đặt của iPhone, chọn Vibe Camera, bật quyền Camera và Ảnh (chọn "Toàn quyền truy cập" hoặc "Chỉ thêm ảnh").</span><span data-l="en">Open iPhone Settings, choose Vibe Camera, and allow Camera and Photos (Full Access or Add Photos Only).</span></div>
+      </details>
+
+      <details>
+        <summary><span data-l="vi">App bị thoát ra khi đang dùng</span><span data-l="en">The app closes unexpectedly</span></summary>
+        <div class="ans"><span data-l="vi">Cập nhật Vibe Camera lên bản mới nhất trên App Store rồi mở lại. Nếu vẫn bị, gửi email cho chúng tôi kèm thao tác vừa làm, đời iPhone và phiên bản iOS.</span><span data-l="en">Update Vibe Camera from the App Store and reopen it. If it still happens, email us what you were doing, plus your iPhone model and iOS version.</span></div>
+      </details>
+
+      <details>
+        <summary><span data-l="vi">Làm đẹp không nhận ra khuôn mặt hoặc dáng người</span><span data-l="en">Retouch can't find a face or body</span></summary>
+        <div class="ans"><span data-l="vi">Dùng ảnh thấy rõ khuôn mặt. Với chỉnh dáng và đổi nền, ảnh cần thấy người từ vai xuống chân.</span><span data-l="en">Use a photo where the face is clearly visible. For body and background tools, the person should be visible from shoulders to feet.</span></div>
+      </details>
+
+      <details>
+        <summary><span data-l="vi">Tôi muốn hoàn tiền</span><span data-l="en">I'd like a refund</span></summary>
+        <div class="ans"><span data-l="vi">Apple xử lý hoàn tiền tại <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Bạn cũng có thể email cho chúng tôi để được hướng dẫn.</span><span data-l="en">Apple handles refunds at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. You can also email us for help.</span></div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Nguyễn Thanh Phong</span>
+    <a href="privacy.html"><span data-l="vi">Chính sách quyền riêng tư</span><span data-l="en">Privacy Policy</span></a>
+  </footer>
+</div>
 <script>
-(function(){var b=document.body,v=document.getElementById("bvi"),e=document.getElementById("ben");
-function set(l){b.className=l;v.className=l=="vi"?"on":"";e.className=l=="en"?"on":"";document.documentElement.lang=l;try{localStorage.setItem("l",l)}catch(x){}}
-v.onclick=function(){set("vi")};e.onclick=function(){set("en")};
-var s=null;try{s=localStorage.getItem("l")}catch(x){}
-set(s||((navigator.language||"vi").slice(0,2)=="vi"?"vi":"en"));})();
-</script></body></html>
+(function(){
+  var h=document.documentElement, v=document.getElementById("bvi"), e=document.getElementById("ben");
+  function set(l){h.lang=l; v.setAttribute("aria-pressed", l=="vi"); e.setAttribute("aria-pressed", l=="en");
+    document.title = l=="vi" ? "Hỗ trợ Vibe Camera" : "Vibe Camera Support";
+    try{localStorage.setItem("l",l)}catch(x){}}
+  v.onclick=function(){set("vi")}; e.onclick=function(){set("en")};
+  var s=null; try{s=localStorage.getItem("l")}catch(x){}
+  set(s || ((navigator.language||"vi").slice(0,2)=="vi" ? "vi" : "en"));
+  var c=document.getElementById("copy");
+  c.onclick=function(){
+    var done=function(){var vi=c.querySelector("[data-l=vi]"), en=c.querySelector("[data-l=en]");
+      vi.textContent="Đã chép"; en.textContent="Copied";
+      setTimeout(function(){vi.textContent="Sao chép"; en.textContent="Copy"},1600)};
+    if(navigator.clipboard){navigator.clipboard.writeText("ngthanhphong.life@gmail.com").then(done)}
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,24 +1,628 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vibe Camera – Hỗ trợ / Support</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=6"></head>
-<body class="vi"><div class="wrap">
-<header><img class="logo" src="icon.png" alt="Vibe Camera"><h1>Vibe Camera</h1>
-<p class="tag" data-l="vi">Máy ảnh phim và chỉnh ảnh trên iPhone</p><p class="tag" data-l="en">Film camera and photo editor for iPhone</p>
-<nav><a href="support.html" class="on">Hỗ trợ · Support</a><a href="privacy.html" >Riêng tư · Privacy</a></nav>
-<div class="lang"><button id="bvi" class="on">Tiếng Việt</button><button id="ben">English</button></div></header><main>
-<section><h2 data-l="vi">Liên hệ</h2><h2 data-l="en">Contact</h2>
-<div class="card gold"><b data-l="vi">Cần giúp gì, cứ nhắn cho chúng tôi</b><b data-l="en">Need a hand? Write to us</b>
-<p data-l="vi">Trả lời trong 1–3 ngày làm việc. Nếu gặp lỗi, kèm tên iPhone và bản iOS nhé.</p>
-<p data-l="en">We reply in 1–3 business days. If something broke, include your iPhone and iOS version.</p>
-<a class="mail" href="mailto:ngthanhphong.life@gmail.com?subject=Vibe%20Camera%20support">ngthanhphong.life@gmail.com</a></div></section>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Camera — Máy ảnh phim trên iPhone</title>
+  <meta name="description" content="Chụp như máy ảnh phim thật. Chọn máy, nhận màu riêng của máy đó và tráng từng bức ảnh với tiếng màn trập và khẩu iris." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f5;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #18181b;
+      --accent-hover: #27272a;
+      --film-warm: #b45309;
+      --film-warm-bg: #fffbeb;
+      --film-warm-border: #fde68a;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --max-w: 820px;
+    }
 
-<section><h2 data-l="vi">Câu hỏi thường gặp</h2><h2 data-l="en">FAQ</h2>
-<details class="card"><summary><span data-l="vi">Mua một lần có dùng máy khác được không?</span><span data-l="en">Can I use my purchase on other devices?</span></summary><div><span data-l="vi">Được, cùng Apple ID: mở Vibe PLUS rồi bấm <b style="display:inline">Khôi phục</b>.</span><span data-l="en">Yes, with the same Apple ID: open Vibe PLUS and tap <b style="display:inline">Restore</b>.</span></div></details><details class="card"><summary><span data-l="vi">Ảnh của tôi có bị tải lên đâu không?</span><span data-l="en">Are my photos uploaded anywhere?</span></summary><div><span data-l="vi">Không. Mọi thứ chạy ngay trên iPhone. Xem <a href="privacy.html">Chính sách riêng tư</a>.</span><span data-l="en">No. Everything runs on your iPhone. See the <a href="privacy.html">Privacy Policy</a>.</span></div></details><details class="card"><summary><span data-l="vi">Làm đẹp không nhận ra mặt hoặc người?</span><span data-l="en">Retouch can't find a face or body?</span></summary><div><span data-l="vi">Dùng ảnh thấy rõ mặt, hoặc thấy người từ vai đến chân (chỉnh dáng, đổi nền).</span><span data-l="en">Use a photo with a clear face, or the person visible from shoulders to feet (body and background).</span></div></details><details class="card"><summary><span data-l="vi">Tôi muốn hoàn tiền</span><span data-l="en">I need a refund</span></summary><div><span data-l="vi">Apple xử lý tại <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, hoặc email cho chúng tôi.</span><span data-l="en">Apple handles refunds at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, or email us.</span></div></details></section>
-</main><footer>© 2026 Nguyễn Thanh Phong · <a href="mailto:ngthanhphong.life@gmail.com">ngthanhphong.life@gmail.com</a></footer></div>
-<script>
-(function(){var b=document.body,v=document.getElementById("bvi"),e=document.getElementById("ben");
-function set(l){b.className=l;v.className=l=="vi"?"on":"";e.className=l=="en"?"on":"";document.documentElement.lang=l;try{localStorage.setItem("l",l)}catch(x){}}
-v.onclick=function(){set("vi")};e.onclick=function(){set("en")};
-var s=null;try{s=localStorage.getItem("l")}catch(x){}
-set(s||((navigator.language||"vi").slice(0,2)=="vi"?"vi":"en"));})();
-</script></body></html>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Sticky Top Navigation — đồng bộ với support.html & privacy.html */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 250, 250, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #18181b;
+      display: block;
+    }
+
+    .brand-fallback {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #18181b;
+      color: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--film-warm);
+      background: var(--film-warm-bg);
+      border: 1px solid var(--film-warm-border);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      max-width: 18ch;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: #d1d5db;
+    }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 44px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    /* Feature Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Privacy Highlight Banner — đồng bộ phong cách thẻ 00 trên privacy.html */
+    .privacy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .privacy-stat {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .big-zero {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+    }
+
+    .privacy-copy h3 {
+      font-size: 16px;
+      font-weight: 650;
+      margin-bottom: 4px;
+    }
+
+    .privacy-copy p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .text-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      transition: background 0.15s ease;
+    }
+
+    .text-link:hover {
+      background: #e4e4e7;
+    }
+
+    /* Footer — đồng bộ với support.html & privacy.html */
+    .footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 13.5px;
+      }
+
+      .container {
+        padding: 36px 16px 48px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .privacy-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cta-group a {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" aria-label="Vibe Camera">
+        <img
+          src="icon.png"
+          alt="Vibe Camera"
+          class="brand-icon"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        />
+        <span class="brand-fallback" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"></path>
+          </svg>
+        </span>
+        <span>Vibe Camera</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="support.html" data-vi="Hỗ trợ" data-en="Support">Hỗ trợ</a>
+        <a href="privacy.html" data-vi="Quyền riêng tư" data-en="Privacy">Quyền riêng tư</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang-btn="vi">VI</button>
+        <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow" data-vi="iOS · Máy ảnh phim & Chỉnh ảnh" data-en="iOS · Film Camera & Editor">
+        iOS · Máy ảnh phim &amp; Chỉnh ảnh
+      </div>
+
+      <h1 data-vi="Chụp như máy ảnh phim thật." data-en="Shoot like a real film camera.">
+        Chụp như máy ảnh phim thật.
+      </h1>
+
+      <p
+        class="hero-desc"
+        data-vi="Chọn máy, nhận màu riêng của máy đó và &quot;tráng&quot; từng bức ảnh với tiếng màn trập và khẩu iris."
+        data-en="Pick a camera, get its signature color profile, and &quot;develop&quot; every shot with tactile shutter sounds and iris blades."
+      >
+        Chọn máy, nhận màu riêng của máy đó và "tráng" từng bức ảnh với tiếng màn trập và khẩu iris.
+      </p>
+
+      <div class="cta-group">
+        <!-- Thay đường dẫn App Store của bạn vào href bên dưới -->
+        <a
+          href="https://apps.apple.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+          data-vi="Tải trên App Store"
+          data-en="Download on the App Store"
+        >
+          Tải trên App Store
+        </a>
+
+        <!-- Thay đường dẫn Fanpage Facebook của bạn vào href bên dưới -->
+        <a
+          href="https://facebook.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+          data-vi="Trang Facebook"
+          data-en="Facebook Page"
+        >
+          Trang Facebook
+        </a>
+      </div>
+
+      <div class="trust-pills">
+        <span class="pill" data-vi="Không tài khoản" data-en="No account">Không tài khoản</span>
+        <span class="pill" data-vi="Không quảng cáo" data-en="No ads">Không quảng cáo</span>
+        <span class="pill" data-vi="Không theo dõi" data-en="No tracking">Không theo dõi</span>
+        <span class="pill" data-vi="Xử lý trên máy" data-en="On-device">Xử lý trên máy</span>
+      </div>
+    </section>
+
+    <!-- Tính năng nổi bật -->
+    <section class="section">
+      <h2 class="section-title" data-vi="Trải nghiệm bên trong ứng dụng" data-en="What's inside the app">
+        Trải nghiệm bên trong ứng dụng
+      </h2>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-tag">01 · COLOR</span>
+          <h3 data-vi="Màu phim riêng theo từng máy" data-en="Signature film color profiles">
+            Màu phim riêng theo từng máy
+          </h3>
+          <p
+            data-vi="Mỗi thân máy mang một sắc độ, độ tương phản và chất hạt phim riêng biệt, giúp bức ảnh có chiều sâu ngay khi bấm chụp."
+            data-en="Each camera body brings its own color science, contrast curve, and grain character straight out of the shutter."
+          >
+            Mỗi thân máy mang một sắc độ, độ tương phản và chất hạt phim riêng biệt, giúp bức ảnh có chiều sâu ngay khi bấm chụp.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">02 · SHUTTER &amp; IRIS</span>
+          <h3 data-vi="Màn trập, khẩu iris và tráng ảnh" data-en="Tactile shutter, iris &amp; developing">
+            Màn trập, khẩu iris và tráng ảnh
+          </h3>
+          <p
+            data-vi="Tái hiện tiếng màn trập cơ học, chuyển động đóng mở lá khẩu và cảm giác chờ &quot;tráng&quot; từng khung hình trọn vẹn."
+            data-en="Enjoy crisp mechanical shutter acoustics, iris blade motion, and the intentional feel of developing each frame."
+          >
+            Tái hiện tiếng màn trập cơ học, chuyển động đóng mở lá khẩu và cảm giác chờ "tráng" từng khung hình trọn vẹn.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">03 · RETOUCH</span>
+          <h3 data-vi="Làm đẹp tự nhiên &amp; chỉnh dáng" data-en="Natural portrait &amp; body retouch">
+            Làm đẹp tự nhiên &amp; chỉnh dáng
+          </h3>
+          <p
+            data-vi="Tinh chỉnh khuôn mặt, cân đối dáng người và đổi phông nền bằng công nghệ nhận diện tích hợp sẵn của iOS, không gửi ảnh đi đâu."
+            data-en="Refine facial details, body proportions, and backgrounds using built-in iOS recognition—nothing ever leaves your phone."
+          >
+            Tinh chỉnh khuôn mặt, cân đối dáng người và đổi phông nền bằng công nghệ nhận diện tích hợp sẵn của iOS, không gửi ảnh đi đâu.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">04 · VIBE PLUS</span>
+          <h3 data-vi="Mở khóa trọn bộ máy phim" data-en="Unlock the full camera kit">
+            Mở khóa trọn bộ máy phim
+          </h3>
+          <p
+            data-vi="Nâng cấp Vibe PLUS trực tiếp qua Apple App Store để sử dụng toàn bộ máy phim và công cụ chỉnh sửa trên mọi iPhone cùng Apple ID."
+            data-en="Upgrade to Vibe PLUS via the App Store to unlock every film camera and editing tool across iPhones sharing your Apple ID."
+          >
+            Nâng cấp Vibe PLUS trực tiếp qua Apple App Store để sử dụng toàn bộ máy phim và công cụ chỉnh sửa trên mọi iPhone cùng Apple ID.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cam kết quyền riêng tư -->
+    <section class="privacy-card" aria-label="Privacy guarantee">
+      <div class="privacy-stat">
+        <div class="big-zero" aria-hidden="true">00</div>
+        <div class="privacy-copy">
+          <h3 data-vi="Dữ liệu cá nhân thu thập: không có" data-en="Personal data collected: none">
+            Dữ liệu cá nhân thu thập: không có
+          </h3>
+          <p
+            data-vi="Ảnh của bạn ở lại trên iPhone của bạn. Đúng như nhãn &quot;Không thu thập dữ liệu&quot; trên App Store."
+            data-en="Your photos stay on your iPhone. Matches the &quot;Data Not Collected&quot; label on the App Store."
+          >
+            Ảnh của bạn ở lại trên iPhone của bạn. Đúng như nhãn "Không thu thập dữ liệu" trên App Store.
+          </p>
+        </div>
+      </div>
+
+      <a href="privacy.html" class="text-link" data-vi="Xem chi tiết →" data-en="Read policy →">
+        Xem chi tiết →
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>© 2026 Nguyễn Thanh Phong</div>
+    <div class="footer-links">
+      <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer">App Store</a>
+      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="support.html" data-vi="Hỗ trợ" data-en="Support">Hỗ trợ</a>
+      <a href="privacy.html" data-vi="Quyền riêng tư" data-en="Privacy">Quyền riêng tư</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "vibe_camera_lang";
+      const buttons = document.querySelectorAll("[data-lang-btn]");
+      const translatables = document.querySelectorAll("[data-vi][data-en]");
+
+      function applyLang(lang) {
+        const current = lang === "en" ? "en" : "vi";
+        document.documentElement.lang = current;
+
+        translatables.forEach((el) => {
+          el.textContent = el.getAttribute("data-" + current);
+        });
+
+        buttons.forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === current);
+        });
+
+        try {
+          localStorage.setItem(STORAGE_KEY, current);
+        } catch (e) {}
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLang(btn.getAttribute("data-lang-btn"));
+        });
+      });
+
+      let saved = "vi";
+      try {
+        saved = localStorage.getItem(STORAGE_KEY) || "vi";
+      } catch (e) {}
+      applyLang(saved);
+    })();
+  </script>
+</body>
+</html>

@@ -89,6 +89,7 @@ h1{font-weight:800; font-size:clamp(2.1rem, 3.4vw + .6rem, 3.6rem); line-height:
 .faq .ans a{color:var(--graphite); text-decoration-color:var(--gold); text-underline-offset:3px}
 
 footer{display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:space-between; color:var(--soft); font-size:.8rem; padding:0 0 22px}
+.footer-links{display:flex; flex-wrap:wrap; gap:6px 18px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--graphite)}
 
@@ -198,7 +199,10 @@ html[lang=vi] [data-l=en], html[lang=en] [data-l=vi]{display:none!important}
 
   <footer>
     <span>© 2026 Nguyễn Thanh Phong</span>
-    <a href="privacy.html"><span data-l="vi">Chính sách quyền riêng tư</span><span data-l="en">Privacy Policy</span></a>
+    <div class="footer-links">
+      <a href="https://www.facebook.com/vibecamera.ios" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="privacy.html"><span data-l="vi">Chính sách quyền riêng tư</span><span data-l="en">Privacy Policy</span></a>
+    </div>
   </footer>
 </div>
 <script>

@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quyền riêng tư Vibe Camera</title>
 <meta name="description" content="Chính sách quyền riêng tư của Vibe Camera: không thu thập dữ liệu cá nhân, mọi xử lý trên iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vibe Camera">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://ngthanhphonglife-dotcom.github.io/vibe-camera-site/privacy.html">
+<meta property="og:title" content="Quyền riêng tư Vibe Camera">
+<meta property="og:description" content="Chính sách quyền riêng tư của Vibe Camera: không thu thập dữ liệu cá nhân, mọi xử lý trên iPhone.">
+<meta property="og:image" content="https://ngthanhphonglife-dotcom.github.io/vibe-camera-site/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quyền riêng tư Vibe Camera">
+<meta name="twitter:description" content="Chính sách quyền riêng tư của Vibe Camera: không thu thập dữ liệu cá nhân, mọi xử lý trên iPhone.">
+<meta name="twitter:image" content="https://ngthanhphonglife-dotcom.github.io/vibe-camera-site/icon.png">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,7 +231,6 @@ body.priv .lead{margin-bottom:24px}
   </footer>
 </div>
 <script>
-
 (function(){
   var h=document.documentElement, v=document.getElementById("bvi"), e=document.getElementById("ben");
   function set(l){h.lang=l; v.setAttribute("aria-pressed", l=="vi"); e.setAttribute("aria-pressed", l=="en");
@@ -229,7 +239,7 @@ body.priv .lead{margin-bottom:24px}
   v.onclick=function(){set("vi")}; e.onclick=function(){set("en")};
   var s=null; try{s=localStorage.getItem("l")}catch(x){}
   set(s || ((navigator.language||"vi").slice(0,2)=="vi" ? "vi" : "en"));
-  })();
+})();
 </script>
 </body>
 </html>

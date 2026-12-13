@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vibe Camera — Máy ảnh phim trên iPhone</title>
+<title>Vibe Camera — Máy ảnh phim và đồ lưu niệm trên iPhone</title>
 <meta name="description" content="Chụp như máy ảnh phim thật. Chọn máy, nhận màu riêng của máy đó và tráng từng bức ảnh với tiếng màn trập và khẩu iris.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vibe Camera">
@@ -88,6 +88,15 @@ h1{font-weight:800; font-size:clamp(2.1rem, 3.4vw + .6rem, 3.6rem); line-height:
 .fb-link::after{content:"↗"; color:var(--gold); font-weight:700}
 .badge{color:var(--soft)}
 
+
+/* Xem trước ứng dụng */
+.gallery{padding:8px 0 40px}
+.gallery h2{font-weight:700; font-size:1.25rem; letter-spacing:-.01em; margin:0 0 16px}
+.reel{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 18px; -webkit-overflow-scrolling:touch}
+.reel figure{margin:0; flex:0 0 auto; width:min(220px,56vw); scroll-snap-align:start}
+.reel img{display:block; width:100%; height:auto; border-radius:24px; border:1px solid var(--hair); box-shadow:0 14px 28px -16px rgba(29,29,32,.45)}
+.reel figcaption{font-size:.82rem; color:var(--soft); margin-top:10px; line-height:1.4}
+
 /* Điểm nổi bật của ứng dụng */
 .specs h2{font-weight:700; font-size:1.25rem; letter-spacing:-.01em; margin:0 0 8px}
 .spec-list{margin:0; padding:0; list-style:none}
@@ -160,7 +169,7 @@ html[lang=vi] [data-l=en], html[lang=en] [data-l=vi]{display:none!important}
         <div class="finder" aria-hidden="true"></div>
         <div class="plate-text">
           <strong><span data-l="vi">Dành cho iPhone · iOS</span><span data-l="en">Available for iPhone · iOS</span></strong>
-          <span class="sub"><span data-l="vi">Không tài khoản · Không quảng cáo</span><span data-l="en">No account · No ads</span></span>
+          <span class="sub"><span data-l="vi">Mua một lần 19.000đ · Không quảng cáo · Không mua trong app</span><span data-l="en">One-time purchase · No ads · No in-app purchases</span></span>
         </div>
         <a class="shutter" href="https://apps.apple.com/us/app/vibe-camera/id6838788968" target="_blank" rel="noopener noreferrer">
           <span><span data-l="vi">Tải trên<br>App Store</span><span data-l="en">Get on<br>App Store</span></span>
@@ -180,13 +189,21 @@ html[lang=vi] [data-l=en], html[lang=en] [data-l=vi]{display:none!important}
         <li class="spec-item">
           <span class="spec-num">01</span>
           <div class="spec-body">
-            <strong><span data-l="vi">Màu phim riêng theo từng máy</span><span data-l="en">Signature film color per camera</span></strong>
-            <p><span data-l="vi">Mỗi thân máy có sắc độ, độ tương phản và hạt phim riêng, cho ra màu ảnh đặc trưng ngay khi bấm chụp.</span><span data-l="en">Each camera body delivers its own color tone, contrast curve, and grain character straight out of the shutter.</span></p>
+            <strong><span data-l="vi">18 máy ảnh, mỗi máy một màu phim</span><span data-l="en">18 cameras, each with its own film look</span></strong>
+            <p><span data-l="vi">Chọn máy là có luôn màu của máy đó, kèm 3 ảnh mẫu để biết trước ảnh ra sao. Không hạt, không cần chỉnh thêm.</span><span data-l="en">Pick a body and get its color instantly, with 3 sample photos to preview the look. No grain, no extra tweaking.</span></p>
+          </div>
+        </li>
+
+                <li class="spec-item">
+          <span class="spec-num">02</span>
+          <div class="spec-body">
+            <strong><span data-l="vi">Đồ lưu niệm vẽ tay để chia sẻ</span><span data-l="en">Hand-drawn souvenirs to share</span></strong>
+            <p><span data-l="vi">Biến ảnh thành tem thư, vé kỷ niệm, tờ sticker hoặc thẻ polaroid, xuất ngay cho Instagram, Zalo, Facebook, TikTok.</span><span data-l="en">Turn a photo into a postage stamp, ticket, sticker sheet or polaroid card, ready for Instagram, Zalo, Facebook and TikTok.</span></p>
           </div>
         </li>
 
         <li class="spec-item">
-          <span class="spec-num">02</span>
+          <span class="spec-num">03</span>
           <div class="spec-body">
             <strong><span data-l="vi">Màn trập, khẩu iris và "tráng" ảnh</span><span data-l="en">Shutter, iris blades &amp; developing</span></strong>
             <p><span data-l="vi">Tiếng màn trập cơ học, chuyển động đóng mở lá khẩu và quy trình tráng từng khung hình trọn vẹn cảm xúc.</span><span data-l="en">Tactile mechanical shutter acoustics, iris motion, and an intentional frame-by-frame developing flow.</span></p>
@@ -194,7 +211,7 @@ html[lang=vi] [data-l=en], html[lang=en] [data-l=vi]{display:none!important}
         </li>
 
         <li class="spec-item">
-          <span class="spec-num">03</span>
+          <span class="spec-num">04</span>
           <div class="spec-body">
             <strong><span data-l="vi">Làm đẹp tự nhiên &amp; chỉnh dáng</span><span data-l="en">Natural retouch &amp; body tools</span></strong>
             <p><span data-l="vi">Tinh chỉnh khuôn mặt, vóc dáng và đổi phông nền bằng nhận diện có sẵn của iOS, không gửi ảnh ra ngoài.</span><span data-l="en">Refine facial details, body proportions, and backgrounds with built-in iOS recognition—nothing leaves your device.</span></p>
@@ -202,7 +219,7 @@ html[lang=vi] [data-l=en], html[lang=en] [data-l=vi]{display:none!important}
         </li>
 
         <li class="spec-item">
-          <span class="spec-num">04</span>
+          <span class="spec-num">05</span>
           <div class="spec-body">
             <strong><span data-l="vi">Ảnh của bạn ở lại trên iPhone</span><span data-l="en">Your photos stay on your iPhone</span></strong>
             <p><span data-l="vi">Không thu thập dữ liệu cá nhân, không theo dõi người dùng. Xem chi tiết tại <a href="privacy.html">Quyền riêng tư</a>.</span><span data-l="en">Zero personal data collected and no trackers. Read more in our <a href="privacy.html">Privacy Policy</a>.</span></p>
@@ -211,6 +228,42 @@ html[lang=vi] [data-l=en], html[lang=en] [data-l=vi]{display:none!important}
       </ul>
     </section>
   </main>
+
+  <section class="gallery" aria-label="Xem trước">
+    <h2><span data-l="vi">Xem trước</span><span data-l="en">Preview</span></h2>
+    <div class="reel">
+      <figure>
+        <img loading="lazy" src="shots/vi_1.jpg" data-l="vi" alt="Chọn máy ảnh, xem 3 ảnh mẫu" width="420" height="913">
+        <img loading="lazy" src="shots/en_1.jpg" data-l="en" alt="Pick a camera, see 3 samples" width="420" height="913">
+        <figcaption><span data-l="vi">Chọn máy ảnh, xem 3 ảnh mẫu</span><span data-l="en">Pick a camera, see 3 samples</span></figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="shots/vi_2.jpg" data-l="vi" alt="Tem thư vẽ tay" width="420" height="913">
+        <img loading="lazy" src="shots/en_2.jpg" data-l="en" alt="Hand-drawn stamp" width="420" height="913">
+        <figcaption><span data-l="vi">Tem thư vẽ tay</span><span data-l="en">Hand-drawn stamp</span></figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="shots/vi_3.jpg" data-l="vi" alt="Thẻ polaroid" width="420" height="913">
+        <img loading="lazy" src="shots/en_3.jpg" data-l="en" alt="Polaroid card" width="420" height="913">
+        <figcaption><span data-l="vi">Thẻ polaroid</span><span data-l="en">Polaroid card</span></figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="shots/vi_4.jpg" data-l="vi" alt="Tờ sticker" width="420" height="913">
+        <img loading="lazy" src="shots/en_4.jpg" data-l="en" alt="Sticker sheet" width="420" height="913">
+        <figcaption><span data-l="vi">Tờ sticker</span><span data-l="en">Sticker sheet</span></figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="shots/vi_5.jpg" data-l="vi" alt="Bộ lọc phim" width="420" height="913">
+        <img loading="lazy" src="shots/en_5.jpg" data-l="en" alt="Film looks" width="420" height="913">
+        <figcaption><span data-l="vi">Bộ lọc phim</span><span data-l="en">Film looks</span></figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="shots/vi_6.jpg" data-l="vi" alt="Hiệu ứng phim" width="420" height="913">
+        <img loading="lazy" src="shots/en_6.jpg" data-l="en" alt="Film effects" width="420" height="913">
+        <figcaption><span data-l="vi">Hiệu ứng phim</span><span data-l="en">Film effects</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
   <footer>
     <span>© 2026 Nguyễn Thanh Phong</span>
